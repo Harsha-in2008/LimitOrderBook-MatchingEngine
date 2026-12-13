@@ -4,24 +4,6 @@ A price–time-priority limit order book and matching engine. Accepts a stream o
 limit and market orders, matches them against resting orders under strict
 price–time priority, and emits trades.
 
-## Build & run
-
-Requires a C++17 compiler.
-
-```bash
-make                         # builds ./matching_engine
-./matching_engine sample_orders.txt    # run an order stream from a file
-./matching_engine                      # or read an order stream from stdin
-make run                     # shortcut: runs sample_orders.txt
-make clean
-```
-
-One-liner without make:
-
-```bash
-g++ -std=c++17 -O2 -Wall -Wextra -Iinclude src/*.cpp -o matching_engine
-```
-
 ## Project layout
 
 ```
