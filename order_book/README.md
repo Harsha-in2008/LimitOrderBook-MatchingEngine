@@ -67,24 +67,6 @@ it supports **O(1) erase from the middle** — that is what makes cancel cheap.
 | Top of book | `O(1)` | `begin()` on each map |
 | Display top N | `O(N + orders in those levels)` | iterate N levels, sum each |
 
-## Design decisions worth defending
-
-- **Why `std::map` (a balanced BST), not a hash map, for price levels?** We
-  constantly need *the best price* and *ordered traversal outward* from it.
-  A tree keeps levels sorted so `begin()` is the best and `++` walks to the
-  next — a hash map gives neither. `O(log M)` is cheap because M is the number
-  of *price levels*, not orders.
-- **Why `std::list` for the level, not `std::deque`/`std::vector`?** Time
-  priority is FIFO, which any queue gives — but cancel must remove an order
-  from the *middle* of a level in O(1) using a stored handle. Only `list`
-  offers stable iterators plus O(1) middle erase. A `vector`/`deque` erase is
-  O(level size) and invalidates the handles in `index_`.
-- **Why the id → location index?** Without it, cancel/modify would scan the
-  book to find an order. The hash map makes locating any order O(1) average,
-  which is exactly the non-functional requirement.
-- **Trade price = passive order's price.** Standard exchange convention; the
-  resting order was there first and set the terms.
-
 ## Modify policy (state this explicitly)
 
 - **Decreasing** quantity edits the order in place and **keeps** its position in
